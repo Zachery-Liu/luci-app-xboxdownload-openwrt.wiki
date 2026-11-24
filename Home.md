@@ -2,19 +2,37 @@
 
 <img src="https://raw.githubusercontent.com/Zachery-Liu/luci-app-xboxdownload-openwrt/main/docs/assets/logo.svg" width="96" alt="项目图标">
 
-这是 Xbox 下载助手的使用文档。插件运行在 OpenWrt 路由器上，通过 LuCI 页面管理下载线路、设备、CDN 节点和 IPv6 策略。
+**不需要电脑常驻，让 OpenWrt 路由器完成下载线路接管，Xbox 直接连接 CDN 下载。**
 
-## 从这里开始
+在 LuCI 里选好设备、启动服务后，Xbox DNS 通常保持「自动」即可。提供 CDN 测速、日志查看及按设备 IPv6 DNS 管理；不用为一台 Xbox 关闭整个网络的 IPv6。
 
-- **[快速开始](快速开始)**：下载安装包，添加第一台设备并启动。
-- **[设备管理](设备管理)**：添加、编辑设备，处理 IP 与 MAC 地址。
-- **[下载模式与线路](下载模式与线路)**：了解 DNS + HTTP 302、仅 DNS 选点和各下载线路。
-- **[CDN 节点测速](CDN节点测速)**：导入节点、测速及选用线路。
-- **[IPv6 与 DNS](IPv6与DNS)**：按设备配置 IPv6，理解 DNS 上游和 AAAA 过滤。
-- **[状态、日志与故障排查](状态与故障排查)**：从常见状态和错误提示定位问题。
-- **[常见问题](常见问题)**：常见操作与工作原理。
-- **[工作原理](工作原理)**：面向开发者的 DNS、HTTP 与防火墙实现说明。
-- **[参与贡献](参与贡献)**：反馈问题、提交代码与测试。
+> 本项目不是 PC 版的完整替代品：不支持电脑本地预下载、上传游戏文件或外置硬盘导入等功能。IPv6 DNS 接管也不等于所有 IPv6 下载连接都支持 HTTP 302 加速。
+
+## 为什么选择路由器版本？
+
+| 对比 | 原版 PC 方案 | 本项目 |
+| --- | --- | --- |
+| 加速服务运行位置 | 电脑 | OpenWrt 路由器 |
+| 下载时电脑必须开机 | 是 | 否 |
+| Xbox DNS | 一般指向运行工具的电脑 | 通常设为自动 |
+| 游戏文件传输 | 主机可直连 CDN；另有 PC 预下载功能 | 主机直连 CDN，不经过电脑中转 |
+| IPv6 | 原版使用说明有关闭 IPv6 的建议 | 支持按设备保留 IPv6 并接管其 DNS |
+| 配置方式 | PC 客户端／手工路由器设置 | LuCI 图形化配置 |
+| PC 本地下载后上传主机 | 支持 | 不支持 |
+
+详见 **[与原版的区别](与原版的区别)**，了解适用场景、能力边界与功能取舍。
+
+## 开始使用
+
+- **[快速开始](快速开始)**：APK 安装、添加设备、启动服务，以及 Xbox 五步 DNS 图文设置。
+- **[设备管理](设备管理)**：选择 Xbox，核对 IP/MAC，配置独立 IPv6 策略。
+- **[下载模式与线路](下载模式与线路)**：DNS + HTTP 302、仅 DNS 选点，以及 CDN 线路选择。
+- **[CDN 节点测速](CDN节点测速)**：导入 IP、测速、选用及保存应用。
+- **[IPv6 与 DNS](IPv6与DNS)**：保留 IPv6 的条件与限制、DNS 上游回退。
+- **[状态与故障排查](状态与故障排查)**：服务状态、日志及问题处理。
+- **[常见问题](常见问题)**：常见疑问。
+- **[工作原理](工作原理)**：DNS、HTTP 302 与 nftables 的协作方式。
+- **[参与贡献](参与贡献)**：反馈问题、提交 PR 与测试。
 
 ## 下载与源码
 
@@ -22,8 +40,6 @@
 - [源代码](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt)
 - [问题反馈（Issues）](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt/issues)
 
-当前仓库的打包与自动化验证面向 **OpenWrt 25.12**，安装包格式为 **APK**。
+当前项目面向 **OpenWrt 25.12**，使用 **APK** 安装包。
 
 ![LuCI 服务界面](https://raw.githubusercontent.com/Zachery-Liu/luci-app-xboxdownload-openwrt/main/docs/screenshots/service.png)
-
-> Wiki 以仓库源码和当前界面为基础；界面更新后，页面名称和截图也会同步调整。
