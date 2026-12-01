@@ -42,4 +42,6 @@
 
 当前项目面向 **OpenWrt 25.12**，使用 **APK** 安装包。
 
+下图展示 `main` 分支的运行统计界面，使用 Argon 深色主题和示例数据。
+
 ![LuCI 服务界面](https://raw.githubusercontent.com/Zachery-Liu/luci-app-xboxdownload-openwrt/main/docs/screenshots/service.png)
