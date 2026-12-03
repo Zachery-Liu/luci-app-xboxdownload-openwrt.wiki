@@ -2,9 +2,11 @@
 
 <img src="https://raw.githubusercontent.com/Zachery-Liu/luci-app-xboxdownload-openwrt/main/docs/assets/logo.svg" width="96" alt="项目图标">
 
-**不需要电脑常驻，让 OpenWrt 路由器完成下载线路接管，Xbox 直接连接 CDN 下载。**
+**让 Xbox 从适合当前网络的服务器下载游戏，设置在 OpenWrt 路由器上完成。**
 
-在 LuCI 里选好设备、启动服务后，Xbox DNS 通常保持「自动」即可。提供 CDN 测速、日志查看及按设备 IPv6 DNS 管理；不用为一台 Xbox 关闭整个网络的 IPv6。
+Xbox 开始下载时，会先查找下载域名对应的服务器地址。插件可以为选中的设备调整这个地址，也可以把符合规则的 Xbox HTTP 请求引向国内下载入口。游戏文件由 Xbox 直接从下载服务器获取。
+
+**第一次用**可以跟着 [快速开始](快速开始) 设置。Xbox 的 DNS 设为「自动」，确认它收到这台 OpenWrt 的 DNS。服务页的「上游 DNS」和「下载 IP」都可以先留空。想知道为什么会从 `.com` 跳到 `.cn`，参阅 [下载模式与线路](下载模式与线路#为什么有时要把-com-跳到-cn)。
 
 > 本项目不是 PC 版的完整替代品：不支持电脑本地预下载、上传游戏文件或外置硬盘导入等功能。IPv6 DNS 接管也不等于所有 IPv6 下载连接都支持 HTTP 302 加速。
 
@@ -28,7 +30,7 @@
 - **[设备管理](设备管理)**：选择 Xbox，核对 IP/MAC，配置独立 IPv6 策略。
 - **[下载模式与线路](下载模式与线路)**：DNS + HTTP 302、仅 DNS 选点，以及 CDN 线路选择。
 - **[CDN 节点测速](CDN节点测速)**：导入 IP、测速、选用及保存应用。
-- **[IPv6 与 DNS](IPv6与DNS)**：保留 IPv6 的条件与限制、DNS 上游回退。
+- **[IPv6 与 DNS](IPv6与DNS)**：Xbox DNS 和上游 DNS 的区别、什么时候要配置、三种 IPv6 策略。
 - **[状态与故障排查](状态与故障排查)**：服务状态、日志及问题处理。
 - **[常见问题](常见问题)**：常见疑问。
 - **[工作原理](工作原理)**：DNS、HTTP 302 与 nftables 的协作方式。
