@@ -44,6 +44,6 @@ Xbox 开始下载时，会先查找下载域名对应的服务器地址。插件
 
 建议优先使用新版 OpenWrt。OpenWrt 25.12 使用签名 APK，OpenWrt 24.10 使用签名 IPK。
 
-下图展示 LuCI 服务总览，使用 Argon 深色主题和示例数据。
+下图展示 LuCI 服务总览，使用 Argon 3 深色主题和示例数据。
 
 ![LuCI 服务界面](https://raw.githubusercontent.com/Zachery-Liu/luci-app-xboxdownload-openwrt/main/docs/screenshots/service.png)
