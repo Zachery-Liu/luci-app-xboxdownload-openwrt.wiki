@@ -28,10 +28,10 @@ Xbox 开始下载时，会先查找下载域名对应的服务器地址。插件
 
 - **[快速开始](快速开始)**：APK 和 IPK 安装、添加设备、启动服务，Xbox DNS 图文核对、试下载和选节点。
 - **[设备管理](设备管理)**：选择 Xbox，核对 IP/MAC，配置独立 IPv6 策略。
-- **[下载模式与线路](下载模式与线路)**：DNS + HTTP 302、仅 DNS 选点，以及 CDN 线路选择。
+- **[下载模式与线路](下载模式与线路)**：在「设置 → 默认线路」管理下载模式和 CDN 节点。
 - **[CDN 节点测速](CDN节点测速)**：导入 IP、测速、选用及保存应用。
 - **[IPv6 与 DNS](IPv6与DNS)**：Xbox DNS 和上游 DNS 的区别、什么时候要配置、三种 IPv6 策略。
-- **[状态与故障排查](状态与故障排查)**：服务状态、日志及问题处理。
+- **[状态与故障排查](状态与故障排查)**：服务状态、监听端口冲突、诊断日志导出及升级排查。
 - **[常见问题](常见问题)**：常见疑问。
 - **[工作原理](工作原理)**：DNS、HTTP 302 与 nftables 的协作方式。
 - **[参与贡献](参与贡献)**：反馈问题、提交 PR 与测试。
@@ -42,8 +42,8 @@ Xbox 开始下载时，会先查找下载域名对应的服务器地址。插件
 - [源代码](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt)
 - [问题反馈（Issues）](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt/issues)
 
-建议优先使用新版 OpenWrt。OpenWrt 25.12 使用签名 APK，OpenWrt 24.10 的签名 IPK 从 `v1.3.0` 正式发布后提供。
+建议优先使用新版 OpenWrt。OpenWrt 25.12 使用签名 APK，OpenWrt 24.10 使用签名 IPK。
 
-下图展示 `main` 分支的运行统计界面，使用 Argon 深色主题和示例数据。
+下图展示 LuCI 服务总览，使用 Argon 深色主题和示例数据。
 
 ![LuCI 服务界面](https://raw.githubusercontent.com/Zachery-Liu/luci-app-xboxdownload-openwrt/main/docs/screenshots/service.png)
