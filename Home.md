@@ -40,6 +40,7 @@ Xbox 开始下载时，会先查找下载域名对应的服务器地址。插件
 
 - [下载安装包（Releases）](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt/releases)
 - [源代码](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt)
+- [编译进固件](编译进固件)
 - [问题反馈（Issues）](https://github.com/Zachery-Liu/luci-app-xboxdownload-openwrt/issues)
 
 建议优先使用新版 OpenWrt。OpenWrt 25.12 使用签名 APK，OpenWrt 24.10 使用签名 IPK。
