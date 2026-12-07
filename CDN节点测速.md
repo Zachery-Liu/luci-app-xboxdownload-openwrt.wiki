@@ -34,7 +34,7 @@
 | 样本大小 | 原版样本、1 MiB、8 MiB、32 MiB |
 | 单节点超时 | 3 秒、5 秒、10 秒 |
 
-部分在线 IP 来源会自动对应特定测速目标；PlayStation、Nintendo、EA 等线路可结合相应的测速目标和手动节点测试。看不出 Xbox 游戏用了哪条线路时，按 [快速开始里的 Xbox 线路表](快速开始#6-测速选节点并应用) 依次配置。
+部分在线 IP 来源会自动对应特定测速目标；PlayStation、Nintendo、EA 等线路可结合相应的测速目标和手动节点测试。Xbox 线路的选法和按钮位置见下方的 [Xbox 测速与选点图解](#xbox-测速与选点图解)。
 
 ## 3. 执行测速
 
@@ -50,6 +50,43 @@
 ## 4. 选用节点并保存
 
 找到合适的结果后，点击该行的 **「选用」**，将 IP 填入对应下载线路。页面可能显示 **「待应用」**；这表示还需要点击 LuCI 页脚的 **「保存并应用」**，新配置才会正式应用。
+
+## Xbox 测速与选点图解
+
+**服务运行中说明功能已经启动，实际下载速度还取决于 Xbox 连接的 CDN 节点。** 节点的线路、负载和文件缓存情况都会影响速度。先和默认节点比，再用同一个 Xbox 下载任务验证效果。
+
+如果日志里能认出下载域名，先测对应线路。看到 `assets1.xboxlive.cn` 测 cn1，看到 `dlassets.xboxlive.cn` 测 cn2。确认慢的下载仍直接访问 `.xboxlive.com` 时，再考虑测 Xbox com。
+
+**看不出游戏下载用了哪条线路时，按下表依次测速并配置 cn1、cn2。默认把「Xbox com 下载 IP」留空。** 如果也在优化 Xbox 应用或微软商店下载，再测应用线路。每条要配置的线路都重复下面的导入、测速、选用和保存步骤。找不到可用节点，或候选节点都比默认慢，就把对应的「下载 IP」留空。
+
+| 要配置的线路 | 在线 IP 来源 | 测速目标 |
+| --- | --- | --- |
+| Xbox cn1 | Xbox 游戏下载 IP (cn1) | 自动选 Xbox cn1 |
+| Xbox cn2 | Xbox 游戏下载 IP (cn2) | 自动选 Xbox cn2 |
+| Xbox 应用 / 微软商店 | Xbox 应用下载 IP (cn) | 自动选 Xbox 应用 / 微软商店 |
+
+**Xbox com 的选测方法。** 默认留空时，符合规则的 `.xboxlive.com` HTTP 请求仍可以跳到国内入口。确认下载仍直接走 `.xboxlive.com` 且速度不理想时，可导入「Akamai 优选 IP (IPv4)」或「Akamai IP (IPv4)」，手动选「Xbox com」作为测速目标。选用并保存后，匹配的下载会直接连接所选节点。若实测变慢，清空「Xbox com 下载 IP」并保存应用。[下载模式与线路](下载模式与线路)
+
+下面用 **Xbox cn1** 演示按钮的位置。
+
+1. 打开「测速 → 节点测速」。在「在线 IP 来源」选 **Xbox 游戏下载 IP (cn1)**，点击「重新导入」。
+2. 点击「测默认节点」，等这次测速完成并记下速度。再勾选几个候选 IP，点击「开始测速」。
+
+   ![在节点测速页选择 cn1 来源、导入节点，并比较默认节点与候选节点](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-select-source.png)
+
+3. 在结果里优先挑状态为「可用」、下载速度比默认节点快的候选 IP。拿不准时，用相同的样本再测一次。点击该行「选用」，界面会把 IP 填入对应线路并显示「待应用」。
+
+   ![测速完成后在结果表挑选可用节点，点击选用](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-choose-node.png)
+
+4. 点页脚的 **「保存并应用」**。回到「服务 → 总览」，在「默认线路」核对对应的下载 IP。再在 Xbox 上暂停并继续同一个游戏下载，等速度稳定后和之前记下的速度比较。
+
+   ![选用节点后，点击页脚的保存并应用](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-save-and-apply.png)
+
+   ![保存后在服务总览的默认线路核对 Xbox cn1 下载 IP](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-confirm-node.png)
+
+**实测更慢或下载失败时**，打开「设置 → 默认线路」，清空刚填的那一格，点击「保存并应用」，再暂停并继续下载。该线路会恢复默认行为。「Xbox com 下载 IP」默认留空。
+
+测速图中的 IP 和速度均为示例。
 
 ## 常见测速结果
 
