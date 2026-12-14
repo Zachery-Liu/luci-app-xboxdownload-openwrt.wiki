@@ -6,7 +6,7 @@
 
 ## 节点来源、测速目标和默认节点
 
-**节点来源**是候选 IP 从哪里来，例如原版 XboxDownload 收集的 Xbox cn1 节点或 Akamai 节点。**测速目标**是用哪个真实下载域名和样本去测这些 IP。同一个 IP 能否提供服务，要看它是否支持当前目标域名和文件。例如测速 Xbox com 时，应该测试节点对于 `.xboxlive.com` 下载的响应，cn1 的测速结果无法替它回答这个问题。[下载模式与线路](下载模式与线路)
+**节点来源**是候选 IP 从哪里来，例如原版 XboxDownload 收集的 Xbox CN1 节点或 Akamai 节点。**测速目标**是用哪个真实下载域名和样本去测这些 IP。同一个 IP 能否提供服务，要看它是否支持当前目标域名和文件。例如测速 Xbox com 时，应该测试节点对于 `.xboxlive.com` 下载的响应，CN1 的测速结果无法替它回答这个问题。[下载模式与线路](下载模式与线路)
 
 **测默认节点**使用测试域名当时通过 DNS 得到的地址，适合作为对照。测速请求从路由器发出，Xbox 实际下载的文件、缓存命中情况、连接方式和时间都可能不同。比较候选 IP 时，尽量使用相同的目标、样本和设置，最后在 Xbox 的下载队列验证效果。
 
@@ -15,7 +15,7 @@
 「在线 IP 来源」目前包括：
 
 - Akamai IP（IPv4）、Akamai 优选 IP（IPv4）、Akamai IP（IPv6）
-- Xbox 游戏下载 IP（cn1、cn2）
+- Xbox CN1（assets1）、Xbox CN1（assets2）、Xbox CN2（dlassets）、Xbox CN2（dlassets2）
 - Xbox 应用下载 IP（cn）
 - PlayStation 游戏下载 IP（cn）
 
@@ -29,12 +29,17 @@
 
 | 选项 | 说明 |
 | --- | --- |
-| 测速目标 | Xbox cn1／cn2／com、微软商店、PlayStation、Nintendo Switch、EA |
-| 测速文件 | Xbox cn1 提供默认测试文件，以及《光环无限》《极限竞速：地平线 5》《战争机器 5》等样本 |
+| 测速目标 | Xbox CN1／CN2／com、微软商店、PlayStation、Nintendo Switch、EA |
+| 测速文件 | Xbox CN1 提供默认测试文件，以及《光环无限》《极限竞速：地平线 5》《战争机器 5》等样本 |
 | 样本大小 | 原版样本、1 MiB、8 MiB、32 MiB |
 | 单节点超时 | 3 秒、5 秒、10 秒 |
+| 整批流量上限（GB） | 每批样本下载量的上限。填 0 不限，可用小数，例如 0.5 |
 
-部分在线 IP 来源会自动对应特定测速目标；PlayStation、Nintendo、EA 等线路可结合相应的测速目标和手动节点测试。Xbox 线路的选法和按钮位置见下方的 [Xbox 测速与选点图解](#xbox-测速与选点图解)。
+选 Xbox CN1、CN2、Xbox 应用或 PlayStation 来源后，测速目标会跟随来源，界面会隐藏「测速目标」。选择 Akamai 来源时可在「测速设置」切换目标。候选 IP 可以手动添加，注意选对目标和地址类型。设置改完点「保存并应用」，再回到「节点测速」。
+
+![测速设置中把整批样本下载量限制为 0.5 GB](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/budget.png)
+
+例如上限设为 0.5 GB，测试 50 MiB 样本时，前 9 个完整样本约占 472 MB，剩余额度不足再测一个完整样本。插件会限制最后一次请求的大小，达到上限后停止。计数按样本数据计算，每批重新开始，不代表路由器全部网络流量。
 
 ## 3. 执行测速
 
@@ -47,6 +52,12 @@
 
 界面中的下载速度使用 **MiB/s**；与宽带通常使用的 Mbps 不同，`1 MiB/s ≈ 8.39 Mbps`。
 
+## 收藏常用节点
+
+点节点右侧的「收藏」，可填写备注，例如「晚间复测」。下次选相同的测速目标，勾选「仅显示收藏节点」后即可重新测试。点「已收藏」可修改备注或取消收藏。收藏不会改变下载 IP。
+
+收藏、备注和测速偏好保存在当前浏览器，换浏览器、换管理地址或清理站点数据后可能看不到。已选用并应用的下载 IP 保存在路由器中，可以随 [配置备份](配置备份与迁移) 迁移。
+
 ## 4. 选用节点并保存
 
 找到合适的结果后，点击该行的 **「选用」**，将 IP 填入对应下载线路。页面可能显示 **「待应用」**；这表示还需要点击 LuCI 页脚的 **「保存并应用」**，新配置才会正式应用。
@@ -55,34 +66,32 @@
 
 **服务运行中说明功能已经启动，实际下载速度还取决于 Xbox 连接的 CDN 节点。** 节点的线路、负载和文件缓存情况都会影响速度。先和默认节点比，再用同一个 Xbox 下载任务验证效果。
 
-如果日志里能认出下载域名，先测对应线路。看到 `assets1.xboxlive.cn` 测 cn1，看到 `dlassets.xboxlive.cn` 测 cn2。确认慢的下载仍直接访问 `.xboxlive.com` 时，再考虑测 Xbox com。
+打开「日志 → 转发日志」，先看 302 箭头右侧的目标域名，或 DNS 查询里的下载域名。对照下表选择「在线 IP 来源」。没有记录时，按[快速开始](快速开始#5-试一次下载)打开 DNS 查询日志，开始一个新下载。
 
-**看不出游戏下载用了哪条线路时，按下表依次测速并配置 cn1、cn2。默认把「Xbox com 下载 IP」留空。** 如果也在优化 Xbox 应用或微软商店下载，再测应用线路。每条要配置的线路都重复下面的导入、测速、选用和保存步骤。找不到可用节点，或候选节点都比默认慢，就把对应的「下载 IP」留空。
+| 日志里的目标域名 | 在线 IP 来源和测速目标 |
+| --- | --- |
+| `assets1.xboxlive.cn`、`d1.xboxlive.cn` | Xbox CN1（assets1） |
+| `assets2.xboxlive.cn`、`d2.xboxlive.cn` | Xbox CN1（assets2） |
+| `dlassets.xboxlive.cn` | Xbox CN2（dlassets） |
+| `dlassets2.xboxlive.cn` | Xbox CN2（dlassets2） |
+| `dl.delivery.mp.microsoft.com` 等 | Xbox 应用下载 IP (cn)，对应 Xbox 应用 / 微软商店 |
 
-| 要配置的线路 | 在线 IP 来源 | 测速目标 |
-| --- | --- | --- |
-| Xbox cn1 | Xbox 游戏下载 IP (cn1) | 自动选 Xbox cn1 |
-| Xbox cn2 | Xbox 游戏下载 IP (cn2) | 自动选 Xbox cn2 |
-| Xbox 应用 / 微软商店 | Xbox 应用下载 IP (cn) | 自动选 Xbox 应用 / 微软商店 |
+同组的一号、二号共用候选列表，但测试域名和保存的 IP 各自独立。只改实际使用的那一项即可。
 
 **Xbox com 的选测方法。** 默认留空时，符合规则的 `.xboxlive.com` HTTP 请求仍可以跳到国内入口。确认下载仍直接走 `.xboxlive.com` 且速度不理想时，可导入「Akamai 优选 IP (IPv4)」或「Akamai IP (IPv4)」，手动选「Xbox com」作为测速目标。选用并保存后，匹配的下载会直接连接所选节点。若实测变慢，清空「Xbox com 下载 IP」并保存应用。[下载模式与线路](下载模式与线路)
 
-下面用 **Xbox cn1** 演示按钮的位置。
+下面以 **Xbox CN1（assets1）** 为例。
 
-1. 打开「测速 → 节点测速」。在「在线 IP 来源」选 **Xbox 游戏下载 IP (cn1)**，点击「重新导入」。
-2. 点击「测默认节点」，等这次测速完成并记下速度。再勾选几个候选 IP，点击「开始测速」。
+1. 在「测速 → 节点测速」选「Xbox CN1（assets1）」。列表为空时点「重新导入」。
+2. 点击「测默认节点」。等测试结束，再勾选几个候选节点，点「开始测速」。图中默认节点为 28.00 MiB/s，示例节点 A 为 47.68 MiB/s，节点 B 只有 18.89 MiB/s。可以先试 A。
 
-   ![在节点测速页选择 cn1 来源、导入节点，并比较默认节点与候选节点](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-select-source.png)
+   ![对比默认节点和两个候选节点，A 已收藏并添加备注](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/node-test.png)
 
-3. 在结果里优先挑状态为「可用」、下载速度比默认节点快的候选 IP。拿不准时，用相同的样本再测一次。点击该行「选用」，界面会把 IP 填入对应线路并显示「待应用」。
+3. 点 A 所在行的「选用」或上方的「选用到 Xbox CN1（assets1）」。按钮变成「待应用」后，点击页脚的「保存并应用」。
 
-   ![测速完成后在结果表挑选可用节点，点击选用](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-choose-node.png)
+   ![选用后显示待应用，点击页面底部的保存并应用](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/node-use.png)
 
-4. 点页脚的 **「保存并应用」**。回到「服务 → 总览」，在「默认线路」核对对应的下载 IP。再在 Xbox 上暂停并继续同一个游戏下载，等速度稳定后和之前记下的速度比较。
-
-   ![选用节点后，点击页脚的保存并应用](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-save-and-apply.png)
-
-   ![保存后在服务总览的默认线路核对 Xbox cn1 下载 IP](https://raw.githubusercontent.com/wiki/Zachery-Liu/luci-app-xboxdownload-openwrt/images/speed-confirm-node.png)
+4. 回到「服务 → 总览」，核对「默认线路」的对应 IP。若 Xbox 使用自定义线路，还要到「设备 → 编辑」核对该设备自己的节点。再在 Xbox 暂停并继续同一个下载，稳定后比较速度。
 
 **实测更慢或下载失败时**，打开「设置 → 默认线路」，清空刚填的那一格，点击「保存并应用」，再暂停并继续下载。该线路会恢复默认行为。「Xbox com 下载 IP」默认留空。
 
@@ -97,9 +106,11 @@
 | 连接失败 | 请求未成功连接下载目标 |
 | HTTP 4xx/5xx | 下载目标返回了对应 HTTP 状态 |
 | 仅延迟（样本不可用） | 某些样本暂时无法获取，界面可能退回延迟测试 |
+| 预算限量样本 | 本次样本受整批流量上限限制，不参加最快节点排名 |
+| 样本不足 | 收到的数据不足以比较速度，不参加最快节点排名 |
 | 节点未按限量返回 | 样本响应没有按限定大小返回 |
 | 需要公网 IP | 输入的地址未通过节点地址校验 |
 
-测速设置会尝试保存在当前浏览器的本地存储中，不是路由器上保存的 UCI 下载线路设置。
+请在测速目标、文件、样本大小和超时相同的条件下比较结果。微软商店的样本变化后也要重新比较。
 
 延伸阅读：[下载模式与线路](下载模式与线路) · [常见问题](常见问题)
